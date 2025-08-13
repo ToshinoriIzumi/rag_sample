@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  rag-app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: rag_streamlit_app
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+      - ./data:/app/data  # データファイル用のボリューム
+    environment:
+      - PYTHONPATH=/app
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+      # OpenAI API キーなどの環境変数（.envファイルから読み込み）
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    env_file:
+      - .env  # 環境変数ファイル（オプション）
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    networks:
+      - rag-network
+
+networks:
+  rag-network:
+    driver: bridge
