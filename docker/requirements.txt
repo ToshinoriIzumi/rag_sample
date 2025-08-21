@@ -1,5 +1,5 @@
 # Streamlit - Webアプリケーションフレームワーク
-streamlit==1.28.1
+streamlit==1.39.0
 
 # LangChain - LLMアプリケーション開発フレームワーク
 langchain==0.2.16
@@ -8,6 +8,7 @@ langchain-core==0.2.38
 langchain-text-splitters==0.2.2
 langchain-openai==0.1.19
 langchain-chroma==0.1.4
+chromadb==0.4.15
 
 # PDFファイルの読み込み
 pypdf==6.0.0
